@@ -1,0 +1,14 @@
+services:
+  browser:
+    build: .
+    ports:
+      - "6080:6080"
+    networks:
+      - isolated
+    shm_size: 256mb
+    restart: unless-stopped
+
+networks:
+  isolated:
+    driver: bridge
+    internal: false
